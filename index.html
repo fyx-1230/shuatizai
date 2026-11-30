@@ -2015,8 +2015,9 @@ function resume(){ quiz(); }
 /* ---------- 答题 ---------- */
 let picked=[];
 let autoTimer=null;
-/* 答对后停留多久再跳下一题：进度条动画与定时器共用这一个数，避免两处漂移 */
-const AUTO_NEXT_MS = 150;
+/* 答对后停留多久再跳下一题：0 表示不作停留，答对即进下一题。
+   进度条动画与定时器共用这一个数，避免两处漂移 */
+const AUTO_NEXT_MS = 0;
 function clearAuto(){ if(autoTimer){ clearTimeout(autoTimer); autoTimer=null; } }
 
 function quiz(){
